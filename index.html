@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file: data:; media-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>IFC — Interfone do Futuro | Force One</title>
+  <meta name="description" content="Com o IFC da Force One, veja e ouça quem está na entrada do condomínio e abra a porta pelo celular. Compare os acabamentos Black e Cristal.">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="produto.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body id="inicio">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M5 18a9 9 0 1 1 4 2.5L4 22z"/><path d="M8 12h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.6"/></symbol>
+    <symbol id="video" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="4"/><path d="m16 10 6-3v10l-6-3"/></symbol>
+    <symbol id="lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+    <symbol id="home" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 9v12h5v-6h4v6h5V9"/></symbol>
+    <symbol id="hand" viewBox="-2 -5 52 52"><path d="M15 23a11 11 0 1 1 15-2M9 24a16 16 0 1 1 27-2"/><path d="M20 28V15a3 3 0 0 1 6 0v9q3-4 6 0 4-2 5 2 6-1 5 6l-2 9q-1 4-5 4H25q-3 0-5-2L9 32q-3-5 3-5l8 5Z"/></symbol>
+    <symbol id="receiver" viewBox="0 0 40 40"><path fill="currentColor" stroke="none" transform="translate(20 20) rotate(224)" d="M-14 5Q-17 3 -16 0Q-14 -7 0 -7Q14 -7 16 0Q17 3 14 5L8 3L7 -1Q0 -4 -7 -1L-8 3Z"/></symbol>
+    <symbol id="phone" viewBox="0 0 48 48"><path d="M8 6h8l5 11-6 5q4 8 12 12l5-6 11 5v7q-1 5-9 3C20 40 8 28 5 14Q3 6 8 6Z M29 5q12 2 14 14m-14-7q5 1 7 7"/></symbol>
+  </svg>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#inicio" aria-label="Force One, início"><img width="3626" height="861" src="assets/forceone.webp" alt="Force One"></a>
+      <nav aria-label="Seções">
+        <a href="#demo">Como funciona</a>
+        <a href="#seguranca">Segurança</a>
+        <a href="#versoes">Versões</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <button class="request outline">Solicitar projeto <svg aria-hidden="true"><use href="#chat"/></svg></button>
+    </div>
+  </header>
+  <main id="conteudo">
+    <section class="hero">
+      <div class="wrap">
+        <div class="copy">
+          <p class="label"><b>IFC</b> Interfone do Futuro</p>
+          <h1>Atenda o interfone <span>de onde estiver.</span></h1>
+          <p class="lead">Veja quem chegou por videochamada e abra a porta pelo celular, mesmo longe de casa.</p>
+          <p class="condition">Requer internet e instalação compatível.</p>
+          <div class="actions">
+            <button class="request primary">Solicitar projeto <svg aria-hidden="true"><use href="#chat"/></svg></button>
+            <a class="explore" href="#demo"><svg aria-hidden="true"><use href="#video"/></svg> Veja como funciona</a>
+          </div>
+        </div>
+        <div class="scene">
+          <video id="motion" muted playsinline loop preload="none" aria-label="A visitante escolhe a Casa 1 no IFC. A moradora atende e vê a visitante no celular."></video>
+          <button id="motion-control" type="button" hidden aria-controls="motion" aria-label="Reproduzir vídeo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M7 4l12 8-12 8z"/><path class="pause" d="M8 5v14M16 5v14"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+    <section id="demo" class="band" aria-labelledby="demo-title" data-step="0">
+      <div class="wrap">
+        <div class="demo-head">
+          <p class="eyebrow">Como funciona</p>
+          <h2 id="demo-title">Da entrada ao celular.</h2>
+          <p class="lead">Experimente os dois lados da chamada. Comece pelo toque na tela do IFC.</p>
+          <p class="notice">Simulação local · Unidades fictícias · Sem acesso real</p>
+        </div>
+        <div class="devices">
+          <div class="device terminal">
+            <p class="device-label">Na entrada</p>
+            <div class="kiosk">
+              <div class="glass">
+                <button id="start" data-show="0" aria-label="Toque na tela para iniciar a simulação">
+                  <img src="assets/descanso.webp" loading="lazy" alt="Toque na tela e selecione a unidade em que deseja falar">
+                  <span><svg aria-hidden="true"><use href="#hand"/></svg>Toque aqui</span>
+                </button>
+                <div class="houses" data-show="1" hidden>
+                  <h3>Escolha a unidade</h3>
+                  <div class="units">
+                    <button><svg aria-hidden="true"><use href="#home"/></svg>CASA 1</button>
+                    <button><svg aria-hidden="true"><use href="#home"/></svg>CASA 2</button>
+                    <button><svg aria-hidden="true"><use href="#home"/></svg>CASA 3</button>
+                    <button><svg aria-hidden="true"><use href="#home"/></svg>CASA 4</button>
+                  </div>
+                  <div class="picker"><button id="back">Voltar</button><button id="pad">Teclado</button></div>
+                </div>
+                <div id="digits" hidden>
+                  <output id="number" aria-live="polite">Digite a unidade</output>
+                  <div class="keys"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button id="erase" aria-label="Apagar">⌫</button><button>0</button><button id="dial" aria-label="Ligar para a unidade" disabled><svg><use href="#receiver"/></svg></button></div>
+                  <button id="to-grid">Ver casas</button>
+                </div>
+                <div class="waiting" data-show="2345" hidden>
+                  <div class="dial"><svg aria-hidden="true"><use href="#receiver"/></svg></div>
+                  <h3 id="door-status">Chamando…</h3>
+                  <span class="house-name"></span><div class="pulses" aria-hidden="true"><i></i><i></i><i></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="progress">
+            <p id="live" role="status" aria-atomic="true">Toque no IFC para começar.</p>
+            <ol class="steps" aria-label="Etapas da simulação">
+              <li aria-current="step">Toque na tela</li>
+              <li>Escolha a unidade</li>
+              <li>Atenda no celular</li>
+              <li>Decida se quer abrir</li>
+            </ol>
+          </div>
+          <div class="device mobile-phone">
+            <p class="device-label">No celular do morador</p>
+            <div class="phone-body">
+              <div class="standby" data-show="01">
+                <svg aria-hidden="true"><use href="#phone"/></svg>
+                <p>Aguardando chamada</p>
+              </div>
+              <div class="ring" data-show="2" hidden>
+                <div class="notification">
+                  <small>IFC · <span class="house-name"></span></small>
+                  <h3>Chamada recebida</h3>
+                  <div>
+                    <button id="decline">Recusar</button>
+                    <button id="answer">Atender</button>
+                  </div>
+                </div>
+              </div>
+              <div class="app-view" data-show="345" hidden>
+
+                <div class="feed">
+                  <img src="assets/visitante.webp" width="1672" height="941" loading="lazy" alt="A mesma visitante da cena de chegada, vista pela câmera da entrada.">
+                  <video id="guest-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+                  <span>Chamada simulada</span><button id="guest-play" hidden aria-label="Pausar vídeo da visitante" aria-controls="guest-video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button><button id="visitor">Ver visita</button>
+                </div>
+                <div class="angles" aria-label="Câmeras simuladas"><button aria-pressed="false" data-cam="0">Entrada</button><button aria-pressed="false" data-cam="1">Hall</button><button aria-pressed="false" data-cam="2">Rua</button></div>
+                <div data-show="3" class="locks" hidden>
+                  <div><h3>Portão externo social</h3><button class="slide" id="release" aria-label="Liberar entrada pelo acesso Portão externo social. Deslize ou toque para confirmar"><span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2" fill="currentColor"/><path d="M5 12l3-4 5-1 3 5 4 1M13 8l-3 6 5 3 2 5M10 14l-5 8" stroke-width="3"/></svg></span>Deslize para acionar<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></button></div><div><h3>Porta interna deslizante</h3><button class="slide" id="inside" aria-label="Liberar entrada pelo acesso Porta interna deslizante. Deslize ou toque para confirmar"><span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2" fill="currentColor"/><path d="M5 12l3-4 5-1 3 5 4 1M13 8l-3 6 5 3 2 5M10 14l-5 8" stroke-width="3"/></svg></span>Deslize para acionar<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></button></div>
+                </div>
+                <div data-show="4" class="decision" hidden>
+                  <h3 id="question">Abrir o portão social?</h3>
+                  <button id="confirm" class="primary">Confirmar abertura</button>
+                  <button id="cancel">Cancelar</button>
+                </div>
+                <div data-show="5" hidden>
+                  <h3 id="done" tabindex="-1">Entrada liberada <small>(simulação)</small></h3>
+                  <button id="again" class="primary">Simular novamente</button>
+                </div>
+                <div class="callbar" data-show="34" hidden>
+                  <button id="end" aria-label="Encerrar chamada"><svg aria-hidden="true"><use href="#receiver"/></svg></button>
+                  <button aria-label="Silenciar microfone simulado" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg></button>
+                  <button aria-label="Silenciar alto-falante simulado" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3ZM16 9q3 3 0 6M19 5q6 7 0 14"/></svg></button>
+                  <div><b class="house-name"></b><time id="elapsed">00:00</time></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-actions">
+          <button class="back" id="change" data-show="2345" hidden><svg aria-hidden="true"><use href="#home"/></svg>Trocar unidade</button>
+          <button class="outline" id="reset" data-show="12345" hidden>Reiniciar</button>
+        </div>
+        <noscript>Ative o JavaScript para simular a chamada, comparar versões e abrir a prévia de projeto.</noscript>
+        <div class="benefits">
+          <div><h3>Atenda fora de casa</h3><p>A chamada chega ao celular dos moradores cadastrados na unidade. Com internet, você pode atender até em outro país.</p></div>
+          <div><h3>Veja com quem está falando</h3><p>Antes de decidir, veja a visita pela câmera da entrada e converse com ela por videochamada.</p></div>
+          <div><h3>Abra pelo celular</h3><p>Reconheceu a pessoa e quer deixá-la entrar? Libere a porta pelo aplicativo, sem precisar ir até o portão.</p></div>
+        </div>
+      </div>
+    </section>
+    <section id="seguranca" aria-labelledby="safety-title">
+      <div class="wrap safety">
+        <div class="safety-intro">
+          <p class="eyebrow">Bastian · Force One</p>
+          <h2 id="safety-title">Você atende a visita. <em>A central acompanha os alertas.</em></h2>
+          <p class="lead">Com o IFC, você vê quem chegou e decide se abre a porta. Para ampliar o monitoramento da entrada, peça à Force One que avalie a inclusão do Bastian, sua estação inteligente de segurança.</p>
+          <p class="bastian-ai">Na demonstração da Force One, a inteligência artificial do Bastian analisa imagens das câmeras. Quando identifica uma possível correspondência com uma pessoa procurada pela Justiça, envia um alerta à central.</p>
+        </div>
+        <img src="assets/bastian.webp" width="1254" height="1254" loading="lazy" alt="Detalhe do símbolo verde do Bastian na parte superior do IFC Black.">
+        <div class="participation">
+          <h3>Como o condomínio pode colaborar com a cidade?</h3>
+          <p>Com autorização, câmeras voltadas para a rua podem compartilhar imagens com o programa da região.</p>
+          <dl>
+            <div><dt>Smart Sampa</dt><dd>São Paulo, capital</dd></div>
+            <div><dt>Muralha Paulista</dt><dd>Estado de São Paulo</dd></div>
+            <div><dt>Olho de Hórus</dt><dd>Praia Grande</dd></div>
+          </dl>
+          <p>A participação depende de câmeras e infraestrutura compatíveis, de aprovação e das regras de homologação e configuração de cada programa. A videochamada e a abertura da porta pelo IFC são funções separadas.</p>
+          <button class="request primary">Solicitar projeto <svg aria-hidden="true"><use href="#chat"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section id="versoes" aria-labelledby="models-title">
+      <div class="wrap showcase">
+        <div class="intro">
+          <p class="eyebrow">Versões do IFC</p>
+          <h2 id="models-title">Black ou Cristal?</h2>
+          <p class="lead">Escolha o acabamento e veja o IFC com ou sem as duas câmeras de monitoramento.</p>
+        </div>
+        <div class="exhibit">
+          <div id="stage" class="stage" tabindex="0" role="group" aria-label="Modelo do IFC em 3D" aria-describedby="gesture keys">
+            <img id="still" src="assets/v05/produto-black.webp" alt="" draggable="false" loading="lazy">
+            <canvas aria-hidden="true"></canvas>
+            <output id="angle" aria-hidden="true">340°</output>
+            <button type="button" id="zoom" aria-pressed="false"><svg aria-hidden="true"><use href="#lens"/></svg><span>Ver detalhes</span></button>
+            <input type="range" id="height" aria-label="Altura do detalhe" min="0" max="100" value="50" hidden>
+            <span id="reverse" hidden>Traseira ilustrativa</span>
+          </div>
+          <p id="gesture">Arraste para girar em 360°.</p>
+          <span id="keys" class="sr">Use as setas horizontais para girar. Nos detalhes, use as verticais para percorrer a peça. Esc volta à visão inteira.</span>
+          <div class="view-tools" role="group" aria-label="Ângulos do IFC">
+            <button id="front" data-view="0">Frente</button>
+            <button id="left" data-view="90">Esquerda</button>
+            <button id="rear" data-view="180">Traseira</button>
+            <button id="right" data-view="270">Direita</button>
+          </div>
+        </div>
+        <div class="options">
+          <p id="finish">Acabamento</p>
+          <div role="group" aria-labelledby="finish">
+            <button data-finish="black" aria-pressed="true">Black</button>
+            <button data-finish="cristal" aria-pressed="false">Cristal</button>
+          </div>
+          <p id="cameras">Câmeras superiores</p>
+          <div role="group" aria-labelledby="cameras">
+            <button data-pair="no" aria-pressed="true">Sem câmeras</button>
+            <button data-pair="yes" aria-pressed="false">Com câmeras</button>
+          </div>
+          <p id="selected" aria-live="polite">IFC Black sem câmeras superiores</p>
+          <small>Modelo 3D ilustrativo. A traseira e as proporções são aproximadas. Consulte a Force One sobre as configurações disponíveis.</small>
+        </div>
+      </div>
+    </section>
+    <section id="condominio" class="wrap split">
+      <div>
+        <p class="eyebrow">Para o condomínio</p>
+        <h2>Como é a entrada do seu condomínio?</h2>
+        <p class="lead">Para planejar a instalação do IFC, a equipe da Force One precisa conhecer os acessos e a estrutura que o condomínio já usa.</p>
+      </div>
+      <ol class="guide">
+        <li>Por onde entram as visitas e os prestadores de serviço?</li>
+        <li>Quantas unidades vão receber chamadas?</li>
+        <li>Quais portas o morador precisa abrir pelo celular?</li>
+      </ol>
+    </section>
+    <section id="duvidas" class="wrap split">
+      <div>
+        <p class="eyebrow">Dúvidas</p>
+        <h2>Perguntas frequentes</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Posso atender quando estou viajando?</summary>
+          <p>Sim. Com acesso à internet, você pode ver e ouvir a visita na entrada pelo aplicativo e decidir se quer abrir a porta.</p>
+        </details>
+        <details>
+          <summary>Quem recebe a chamada do IFC?</summary>
+          <p>Na configuração demonstrada pela Force One, a chamada chega ao celular de todos os moradores cadastrados na unidade escolhida.</p>
+        </details>
+        <details>
+          <summary>Como funciona para quem aluga por temporada?</summary>
+          <p>Quando o hóspede chega, ele chama a unidade pelo IFC. O anfitrião cadastrado pode conversar com ele por vídeo e liberar a entrada à distância.</p>
+        </details>
+        <details>
+          <summary>Preciso de internet para atender?</summary>
+          <p>Sim. Para receber a videochamada e acionar uma porta à distância, o celular e o sistema instalado no condomínio precisam de conexão à internet.</p>
+        </details>
+        <details>
+          <summary>Posso abrir qualquer porta pelo celular?</summary>
+          <p>Você pode liberar os acessos compatíveis que a equipe configurou para a sua unidade. Na avaliação, a Force One verifica as portas, as fechaduras e a rede do condomínio para definir o que pode ser aproveitado.</p>
+        </details>
+        <details>
+          <summary>O Bastian está incluído em todo IFC?</summary>
+          <p>A composição varia de acordo com o projeto. O IFC atende a chamada da entrada. Para incluir o monitoramento com Bastian, peça à Force One que avalie as câmeras, a infraestrutura e os serviços previstos para o condomínio.</p>
+        </details>
+        <details>
+          <summary>O IFC se conecta automaticamente aos programas de segurança?</summary>
+          <p>Não. O condomínio precisa solicitar a participação e autorizar o uso das imagens das câmeras elegíveis. A equipe avalia a infraestrutura conforme as regras do programa da região.</p>
+        </details>
+      </div>
+    </section>
+    <section class="closing" id="projeto" aria-labelledby="invitation">
+      <div class="gate" aria-hidden="true">
+        <img id="installed" loading="lazy" src="assets/v05/entrada-black.webp" width="625" height="1720" alt="">
+      </div>
+      <div class="wrap">
+        <div class="invitation">
+          <p class="eyebrow">IFC · Interfone do Futuro</p>
+          <h2 id="invitation">O portão fica.<br><em>O interfone vai<br>com você.</em></h2>
+          <p class="lead">Peça um projeto para atender por vídeo e abrir a entrada do seu condomínio pelo celular.</p>
+          <button class="request primary">Solicitar projeto <svg aria-hidden="true"><use href="#chat"/></svg></button>
+          <div class="chosen">
+            <span class="sample" aria-hidden="true"></span>
+            <span id="installed-label">IFC Black · Sem câmeras superiores</span>
+            <a href="#versoes">Trocar versão</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="footer">
+    <div class="wrap footer-grid">
+      <a class="footer-brand" href="#inicio" aria-label="Voltar ao início"><img src="assets/forceone.webp" width="640" height="152" alt="Force One Security &amp; Technology"></a>
+      <div class="footer-content">
+        <nav aria-label="Links do rodapé">
+          <button data-about="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v7q0 6 8 10 8-4 8-10V5zM8 12l3 3 5-6"/></svg><span><span class="privacy-prefix">Política de </span>Privacidade</span></button>
+          <button class="request"><svg aria-hidden="true"><use href="#chat"/></svg>Contato</button>
+          <button data-about="social"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01" stroke-width="3"/></svg>Instagram</button>
+        </nav>
+        <div class="footer-bottom">
+          <p>© 2026 Force One Security &amp; Technology.</p>
+          <button class="studio" data-about="credits">Desenvolvido por <img src="assets/nebulabs.svg" width="120" height="30" alt="Nebulabs"></button>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <dialog aria-labelledby="project-title" aria-describedby="disclaimer">
+    <div class="proposal">
+      <div>
+        <p class="eyebrow">Prévia de projeto</p>
+        <h2 id="project-title">O IFC no seu condomínio</h2>
+        <p id="project-version"></p>
+      </div>
+      <img id="proposal-model" alt="" src="assets/v05/produto-black.webp" width="625" height="1720">
+    </div>
+    <p>Para avaliar a instalação, a Force One precisa conhecer os acessos do condomínio.</p>
+    <ul>
+      <li>Quantas unidades recebem visitas?</li>
+      <li>Quais portas você quer abrir pelo celular?</li>
+      <li>O projeto deve incluir o Bastian?</li>
+    </ul>
+    <p id="disclaimer">Versão de teste. Nenhum pedido será enviado.</p>
+    <button class="primary" id="close" autofocus>Fechar prévia</button>
+  </dialog>
+  <dialog id="about" aria-labelledby="about-heading">
+    <h2 id="about-heading"></h2>
+    <p id="about-text"></p>
+    <button class="primary" id="dismiss" autofocus>Fechar</button>
+  </dialog>
+</body>
+</html>
