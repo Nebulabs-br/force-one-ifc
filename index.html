@@ -8,9 +8,9 @@
   <meta name="description" content="Com o IFC da Force One, veja e ouça quem está na entrada do condomínio e abra a porta pelo celular. Compare os acabamentos Black e Cristal.">
   <meta name="robots" content="noindex,nofollow">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css">
-  <script src="produto.js" defer></script>
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=fc121b1bf913">
+  <script src="produto.js?v=8645e358e647" defer></script>
+  <script src="app.js?v=e3a1dcc05706" defer></script>
 </head>
 <body id="inicio">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -28,7 +28,7 @@
       <a class="brand" href="#inicio" aria-label="Force One, início"><img width="3626" height="861" src="assets/forceone.webp" alt="Force One"></a>
       <nav aria-label="Seções">
         <a href="#demo">Como funciona</a>
-        <a href="#seguranca">Segurança</a>
+        <a href="#rotina">No dia a dia</a>
         <a href="#versoes">Versões</a>
         <a href="#duvidas">Dúvidas</a>
       </nav>
@@ -164,25 +164,40 @@
         </div>
       </div>
     </section>
-    <section id="seguranca" aria-labelledby="safety-title">
-      <div class="wrap safety">
-        <div class="safety-intro">
-          <p class="eyebrow">Bastian · Force One</p>
-          <h2 id="safety-title">Você atende a visita. <em>A central acompanha os alertas.</em></h2>
-          <p class="lead">Com o IFC, você vê quem chegou e decide se abre a porta. Para ampliar o monitoramento da entrada, peça à Force One que avalie a inclusão do Bastian, sua estação inteligente de segurança.</p>
-          <p class="bastian-ai">Na demonstração da Force One, a inteligência artificial do Bastian analisa imagens das câmeras. Quando identifica uma possível correspondência com uma pessoa procurada pela Justiça, envia um alerta à central.</p>
+    <section id="rotina" class="wrap" aria-labelledby="routine-title">
+      <div class="routine-intro">
+        <p class="eyebrow">IFC no dia a dia</p>
+        <h2 id="routine-title">A sua casa <em>acompanha você.</em></h2>
+        <p class="lead">Veja quem chegou e converse antes de abrir. A decisão de liberar a entrada é sua.</p>
+      </div>
+      <figure class="scenes">
+        <div aria-hidden="true"><i class="current"></i><i></i><i></i><i></i></div>
+        <figcaption aria-live="polite" aria-atomic="true">
+          <p>Uma entrega chegou enquanto você trabalha? Atenda pelo celular e combine onde deixar o pacote.</p>
+          <p hidden>Mesmo em outra cidade, você pode ver quem está no portão e falar com a visita pela internet.</p>
+          <p hidden>Os amigos chegaram para o jantar. Do sofá, você vê quem está lá e pode abrir a porta pelo celular.</p>
+          <p hidden>Seu hóspede chegou antes de você? Confira quem está na entrada e oriente o check-in por vídeo.</p>
+        </figcaption>
+      </figure>
+      <div class="scenarios" role="group" aria-label="Escolha uma situação">
+        <button aria-pressed="true">No trabalho</button>
+        <button aria-pressed="false">Em viagem</button>
+        <button aria-pressed="false">Em casa</button>
+        <button aria-pressed="false">Na locação por temporada</button>
+      </div>
+    </section>
+    <section id="moradores" aria-labelledby="residents-title">
+      <div class="wrap residents">
+        <div>
+          <p class="eyebrow">Uma chamada, vários celulares</p>
+          <h2 id="residents-title">Quem estiver disponível <em>pode atender.</em></h2>
+          <p class="lead">Você está no trabalho e alguém está em casa. Quando a visita escolhe a sua unidade no IFC, os celulares dos moradores cadastrados tocam juntos.</p>
+          <p class="conditions">Requer conexão à internet e aparelhos configurados.</p>
+          <button id="replay-call" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></svg>Repetir animação</button>
         </div>
-        <img src="assets/bastian.webp" width="1254" height="1254" loading="lazy" alt="Detalhe do símbolo verde do Bastian na parte superior do IFC Black.">
-        <div class="participation">
-          <h3>Como o condomínio pode colaborar com a cidade?</h3>
-          <p>Com autorização, câmeras voltadas para a rua podem compartilhar imagens com o programa da região.</p>
-          <dl>
-            <div><dt>Smart Sampa</dt><dd>São Paulo, capital</dd></div>
-            <div><dt>Muralha Paulista</dt><dd>Estado de São Paulo</dd></div>
-            <div><dt>Olho de Hórus</dt><dd>Praia Grande</dd></div>
-          </dl>
-          <p>A participação depende de câmeras e infraestrutura compatíveis, de aprovação e das regras de homologação e configuração de cada programa. A videochamada e a abertura da porta pelo IFC são funções separadas.</p>
-          <button class="request primary">Solicitar projeto <svg aria-hidden="true"><use href="#chat"/></svg></button>
+        <div class="family" aria-hidden="true">
+          <div class="handset"></div><div class="handset"></div><div class="handset"></div>
+          <template><div class="wall"></div><div class="incoming"><svg viewBox="0 0 48 48"><use href="#phone"/></svg><div>IFC · Casa 2<strong>Chamada recebida</strong></div></div></template>
         </div>
       </div>
     </section>
@@ -265,14 +280,6 @@
           <summary>Posso abrir qualquer porta pelo celular?</summary>
           <p>Você pode liberar os acessos compatíveis que a equipe configurou para a sua unidade. Na avaliação, a Force One verifica as portas, as fechaduras e a rede do condomínio para definir o que pode ser aproveitado.</p>
         </details>
-        <details>
-          <summary>O Bastian está incluído em todo IFC?</summary>
-          <p>A composição varia de acordo com o projeto. O IFC atende a chamada da entrada. Para incluir o monitoramento com Bastian, peça à Force One que avalie as câmeras, a infraestrutura e os serviços previstos para o condomínio.</p>
-        </details>
-        <details>
-          <summary>O IFC se conecta automaticamente aos programas de segurança?</summary>
-          <p>Não. O condomínio precisa solicitar a participação e autorizar o uso das imagens das câmeras elegíveis. A equipe avalia a infraestrutura conforme as regras do programa da região.</p>
-        </details>
       </div>
     </section>
     <section class="closing" id="projeto" aria-labelledby="invitation">
@@ -323,7 +330,6 @@
     <ul>
       <li>Quantas unidades recebem visitas?</li>
       <li>Quais portas você quer abrir pelo celular?</li>
-      <li>O projeto deve incluir o Bastian?</li>
     </ul>
     <p id="disclaimer">Versão de teste. Nenhum pedido será enviado.</p>
     <button class="primary" id="close" autofocus>Fechar prévia</button>

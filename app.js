@@ -303,3 +303,42 @@ function guestPreference(){guestIntent=null;syncGuest();}
 reduced.addEventListener('change',guestPreference);
 connection?.addEventListener('change',guestPreference);
 
+
+// A troca de cena é manual. A chamada compartilhada é apenas ilustrativa.
+{
+  const choices = [...document.querySelectorAll('.scenarios button')];
+  const images = document.querySelectorAll('.scenes i');
+  const captions = document.querySelectorAll('.scenes p');
+  choices.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      choices.forEach((choice, i) => {
+        choice.setAttribute('aria-pressed', String(index === i));
+        images[i].classList.toggle('current', index === i);
+        captions[i].hidden = index !== i;
+      });
+    });
+  });
+  const family = document.querySelector('.family');
+  const replay = byId('replay-call');
+  family.querySelectorAll('.handset').forEach(device => {
+    device.append(family.querySelector('template').content.cloneNode(true));
+  });
+  function ringTogether() {
+    family.classList.remove('play');
+    void family.offsetWidth;
+    family.classList.add('play');
+  }
+  function motionPreference() {
+    replay.hidden = reduced.matches;
+    if (reduced.matches) family.classList.remove('play');
+  }
+  motionPreference();
+  reduced.addEventListener('change', motionPreference);
+  replay.addEventListener('click', ringTogether);
+  const arrival = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    if (!reduced.matches) ringTogether();
+    arrival.disconnect();
+  }, {threshold:.42});
+  arrival.observe(family);
+}
