@@ -548,6 +548,15 @@ dialog #close{margin-bottom:26px;min-height:48px}
 .scenes i{position:absolute;inset:0;background:url(assets/rotina.webp) 0 0/200% 200% no-repeat}
 .scenes{touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none}
 .scenes.dragging{cursor:grabbing}
+.swipe-hint{display:none}
+@media (any-pointer:coarse) and (max-width:850px){
+ .swipe-hint{display:flex;align-items:center;gap:9px;margin-top:11px;font-size:12px;font-weight:500;line-height:16px;letter-spacing:.02em;color:#f3f7ed}
+ .swipe-hint::before{content:"";width:32px;height:8px;background:radial-gradient(circle,#e2ffdc 3px,transparent 4px) 0 50%/8px 8px no-repeat,linear-gradient(#ffffff99,#ffffff99) center/100% 1px no-repeat}
+}
+@media (prefers-reduced-motion:no-preference){
+ .swipe-hint.visible::before{animation:swipe-guide 1.9s ease-in-out 2}
+ @keyframes swipe-guide{50%{background-position:100% 50%,center}}
+}
 .scenes>div{position:absolute;inset:0}
 .scenes.dragging i{transition:none}
 .scenes i{opacity:0;transform:scale(1.015)}
@@ -625,3 +634,100 @@ dialog #close{margin-bottom:26px;min-height:48px}
 }
 
 
+
+/* Ritmo editorial. O conteúdo fica visível sem JS ou com movimento reduzido. */
+@media (prefers-reduced-motion:no-preference){
+ :root{
+  --settle:cubic-bezier(.22,1,.36,1);
+  --respond:cubic-bezier(.2,.7,.25,1);
+  --lift:18px;
+  --entry:620ms;
+ }
+ @keyframes ifc-rise{
+  from{opacity:.16;transform:translateY(var(--lift))}
+  to{opacity:1;transform:none}
+ }
+ @keyframes ifc-rule{from{transform:scaleX(.08)}to{transform:scaleX(1)}}
+ @keyframes ifc-emphasis{from{opacity:.3;transform:translateY(8px)}}
+ @keyframes ifc-gate{from{transform:scale(1.035)}}
+ @keyframes ifc-fade{from{opacity:0}}
+ .hero .label b:after,.arrived>.eyebrow:before,.demo-head.arrived>.eyebrow:after{
+  transform-origin:left;animation:ifc-rule var(--entry) var(--settle) backwards
+ }
+ .demo-head.arrived>.eyebrow:before{transform-origin:right}
+ .hero h1{animation:ifc-rise var(--entry) var(--settle) backwards}
+ .hero h1 span{animation:ifc-emphasis var(--entry) var(--settle) 85ms backwards}
+ .hero :is(.lead,.condition){--lift:10px;animation:ifc-rise 510ms var(--settle) 110ms backwards}
+ .hero .actions{animation:ifc-emphasis 440ms var(--settle) 145ms backwards}
+
+ .arrived>h2,.benefits>.arrived,.guide>.arrived{
+  animation:ifc-rise var(--entry) var(--settle) var(--delay,0ms) backwards
+ }
+ .arrived>:is(.lead,.conditions,.notice){
+  --lift:10px;animation:ifc-rise var(--entry) var(--settle) 65ms backwards
+ }
+ .gate.arrived{transform-origin:75% center;animation:ifc-gate 1.2s var(--settle)}
+ .scenes figcaption p:not([hidden]){animation:ifc-emphasis 260ms var(--respond)}
+ @media(min-width:901px){
+  :is(.benefits,.guide)>.arrived:nth-child(2){--delay:55ms}
+  :is(.benefits,.guide)>.arrived:nth-child(3){--delay:110ms}
+ }
+ @media(max-width:900px){
+  :root{--lift:12px;--entry:480ms}
+  .gate.arrived{transform-origin:90% center}
+ }
+
+ /* Mantém a abertura nativa do FAQ inclusive para teclado e busca do navegador. */
+ .faq summary:after,.faq details[open] summary:after{
+  content:"";flex:none;width:16px;height:24px;
+  background:linear-gradient(currentColor 0 0) center/16px 2px no-repeat,
+             linear-gradient(currentColor 0 0) center/2px 16px no-repeat;
+  transition:background-size 200ms var(--respond)
+ }
+ .faq details[open] summary:after{background-size:16px 2px,2px 0}
+ .faq details[open] summary{color:var(--green)}
+ @supports (interpolate-size:allow-keywords) and selector(details::details-content){
+  .faq details{interpolate-size:allow-keywords}
+  .faq details::details-content{
+   block-size:0;overflow:clip;opacity:0;
+   transition:block-size 260ms var(--respond),opacity 160ms ease-out,content-visibility 260ms allow-discrete
+  }
+  .faq details[open]::details-content{block-size:auto;opacity:1}
+ }
+ @supports not (interpolate-size:allow-keywords){
+  .faq details[open] p{animation:ifc-emphasis 200ms var(--respond)}
+ }
+
+ /* Os diálogos continuam nativos para fechar com Esc e devolver o foco. */
+ dialog[open]{animation:ifc-emphasis 230ms var(--settle)}
+ dialog[open]::backdrop{animation:ifc-fade 190ms ease-out}
+ @supports (transition-behavior:allow-discrete) and (overlay:auto){
+  dialog,dialog::backdrop{
+   opacity:0;transition:opacity 145ms ease-out,transform 145ms ease-out,display 145ms allow-discrete,overlay 145ms allow-discrete
+  }
+  dialog{transform:translateY(8px)}
+  dialog[open],dialog[open]::backdrop{opacity:1;transform:none;animation:none;transition-duration:220ms;transition-timing-function:var(--respond)}
+  @starting-style{
+   dialog[open],dialog[open]::backdrop{opacity:0}
+   dialog[open]{transform:translateY(10px)}
+  }
+ }
+ .request.primary,.request.outline,.explore,.options button,.view-tools button{
+  transition:color 180ms,background-color 180ms,border-color 180ms,box-shadow 180ms,scale 180ms var(--respond)
+ }
+ :is(.request.primary,.request.outline,.explore,.options button,.view-tools button):active{
+  scale:.975;transition-duration:90ms
+ }
+ @media(hover:hover){
+  header nav a{position:relative}
+  header nav a:after{
+   content:"";position:absolute;bottom:6px;left:0;right:0;height:1px;background:var(--green);
+   transform:scaleX(0);transform-origin:left;transition:transform 240ms var(--respond)
+  }
+  header nav a:is(:focus-visible,:hover):after{transform:scaleX(1)}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after,dialog::backdrop{transition:none!important;animation:none!important}
+}

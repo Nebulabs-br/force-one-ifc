@@ -310,6 +310,12 @@ connection?.addEventListener('change',guestPreference);
   const images = document.querySelectorAll('.scenes i');
   const captions = document.querySelectorAll('.scenes p');
   const scenes = document.querySelector('.scenes');
+  const hint = scenes.querySelector('.swipe-hint');
+  new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    hint.classList.add('visible');
+    observer.disconnect();
+  }).observe(hint);
   const track = scenes.firstElementChild;
   let current = 0, drag = null, slide = null;
   function selectScene(index) {
@@ -373,6 +379,7 @@ connection?.addEventListener('change',guestPreference);
     const step = e.type === 'pointerup' && Math.abs(dx) >= Math.min(60,width*.14)
       ? -Math.sign(dx) : 0;
     if (step) {
+      hint.hidden = true;
       images[current].style.opacity = '1';
       selectScene(wrap(current + step));
     }
@@ -400,4 +407,26 @@ connection?.addEventListener('change',guestPreference);
     inView = entry.isIntersecting;
     syncFamily();
   }).observe(family);
+}
+
+// Anima uma única vez, ao entrar pela borda inferior. Saltos de navegação e
+// retornos a seções já lidas nunca dependem de uma animação para exibir o texto.
+if (!reduced.matches && 'IntersectionObserver' in window) {
+  const entrances = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entrances.unobserve(entry.target);
+      if (entry.boundingClientRect.top > innerHeight * .5 && !reduced.matches) {
+        entry.target.classList.add('arrived');
+      }
+    }
+  });
+  document.querySelectorAll([
+    '.demo-head', '.benefits > div', '.routine-intro', '.residents > div:first-child',
+    '.showcase .intro', '.split > div:first-child', '.guide > li', '.gate', '.invitation'
+  ].join(',')).forEach(el => entrances.observe(el));
+  reduced.addEventListener('change', () => {
+    entrances.disconnect();
+    document.querySelectorAll('.arrived').forEach(el => el.classList.remove('arrived'));
+  }, {once:true});
 }
