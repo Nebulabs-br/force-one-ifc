@@ -638,10 +638,10 @@ dialog #close{margin-bottom:26px;min-height:48px}
 /* Ritmo editorial. O conteúdo fica visível sem JS ou com movimento reduzido. */
 @media (prefers-reduced-motion:no-preference){
  :root{
-  --settle:cubic-bezier(.22,1,.36,1);
+  --settle:cubic-bezier(.3,.12,.2,1);
   --respond:cubic-bezier(.2,.7,.25,1);
-  --lift:18px;
-  --entry:620ms;
+  --lift:32px;
+  --entry:980ms;
  }
  @keyframes ifc-rise{
   from{opacity:.16;transform:translateY(var(--lift))}
@@ -656,24 +656,30 @@ dialog #close{margin-bottom:26px;min-height:48px}
  }
  .demo-head.arrived>.eyebrow:before{transform-origin:right}
  .hero h1{animation:ifc-rise var(--entry) var(--settle) backwards}
- .hero h1 span{animation:ifc-emphasis var(--entry) var(--settle) 85ms backwards}
- .hero :is(.lead,.condition){--lift:10px;animation:ifc-rise 510ms var(--settle) 110ms backwards}
- .hero .actions{animation:ifc-emphasis 440ms var(--settle) 145ms backwards}
+ .hero h1 span{animation:ifc-emphasis 850ms var(--settle) 170ms backwards}
+ .hero :is(.lead,.condition){--lift:16px;animation:ifc-rise 820ms var(--settle) 200ms backwards}
+ .hero .actions{animation:ifc-emphasis 610ms var(--settle) 260ms backwards}
 
+ .approaching>:is(h2,.lead,.conditions,.notice),.benefits>.approaching,.guide>.approaching{
+  opacity:.16;translate:0 var(--lift)
+ }
+ .approaching>:is(.lead,.conditions,.notice){--lift:18px}
+ .approaching>.eyebrow:before,.demo-head.approaching>.eyebrow:after{transform-origin:left;transform:scaleX(.08)}
+ .demo-head.approaching>.eyebrow:before{transform-origin:right}
  .arrived>h2,.benefits>.arrived,.guide>.arrived{
   animation:ifc-rise var(--entry) var(--settle) var(--delay,0ms) backwards
  }
  .arrived>:is(.lead,.conditions,.notice){
-  --lift:10px;animation:ifc-rise var(--entry) var(--settle) 65ms backwards
+  --lift:18px;animation:ifc-rise var(--entry) var(--settle) 140ms backwards
  }
- .gate.arrived{transform-origin:75% center;animation:ifc-gate 1.2s var(--settle)}
+ .gate.arrived{transform-origin:75% center;animation:ifc-gate 1.8s var(--settle)}
  .scenes figcaption p:not([hidden]){animation:ifc-emphasis 260ms var(--respond)}
  @media(min-width:901px){
-  :is(.benefits,.guide)>.arrived:nth-child(2){--delay:55ms}
-  :is(.benefits,.guide)>.arrived:nth-child(3){--delay:110ms}
+  .benefits>.arrived:nth-child(2){--delay:110ms}
+  .benefits>.arrived:nth-child(3){--delay:220ms}
  }
  @media(max-width:900px){
-  :root{--lift:12px;--entry:480ms}
+  :root{--lift:24px;--entry:900ms}
   .gate.arrived{transform-origin:90% center}
  }
 
@@ -730,4 +736,8 @@ dialog #close{margin-bottom:26px;min-height:48px}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *,*::before,*::after,dialog::backdrop{transition:none!important;animation:none!important}
+}
+@media print{
+ .approaching>:is(h2,.lead,.conditions,.notice),.benefits>.approaching,.guide>.approaching{opacity:1;translate:none}
+ *{animation:none!important}
 }

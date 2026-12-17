@@ -409,24 +409,51 @@ connection?.addEventListener('change',guestPreference);
   }).observe(family);
 }
 
-// Anima uma única vez, ao entrar pela borda inferior. Saltos de navegação e
-// retornos a seções já lidas nunca dependem de uma animação para exibir o texto.
+// Espera o título entrar na área de leitura, sem contar o espaço acima dele.
+// Não esconde conteúdo já visível, nem repete a entrada ao voltar.
 if (!reduced.matches && 'IntersectionObserver' in window) {
+  const inset = Math.min(106, Math.round(innerHeight * .12));
+  const groupFor = el => el.matches('h2') ? el.parentElement : el;
+  const waiting = new Map();
+  function reveal(target, top) {
+    clearTimeout(waiting.get(target));
+    waiting.delete(target);
+    entrances.unobserve(target);
+    edge.unobserve(target);
+    const group = groupFor(target);
+    if (!group.classList.contains('approaching')) return;
+    group.classList.remove('approaching');
+    if (top > innerHeight * .35 && !reduced.matches) group.classList.add('arrived');
+  }
   const entrances = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entrances.unobserve(entry.target);
-      if (entry.boundingClientRect.top > innerHeight * .5 && !reduced.matches) {
-        entry.target.classList.add('arrived');
+      if (entry.isIntersecting) reveal(entry.target, entry.boundingClientRect.top);
+    }
+  }, {rootMargin:'0px 0px -' + inset + 'px 0px'});
+  // Se a rolagem parar na borda, não deixa texto esmaecido esperando outro gesto.
+  const edge = new IntersectionObserver(entries => {
+    for (const {target,isIntersecting} of entries) {
+      clearTimeout(waiting.get(target));
+      waiting.delete(target);
+      if (isIntersecting && groupFor(target).classList.contains('approaching')) {
+        waiting.set(target, setTimeout(() => reveal(target, target.getBoundingClientRect().top), 340));
       }
     }
   });
-  document.querySelectorAll([
-    '.demo-head', '.benefits > div', '.routine-intro', '.residents > div:first-child',
-    '.showcase .intro', '.split > div:first-child', '.guide > li', '.gate', '.invitation'
-  ].join(',')).forEach(el => entrances.observe(el));
+  const targets = [...document.querySelectorAll([
+    '.demo-head h2', '.benefits > div', '.routine-intro h2', '.residents h2',
+    '.showcase .intro h2', '.split h2', '.guide > li', '.gate', '.invitation h2'
+  ].join(','))].filter(el => el.getBoundingClientRect().top >= innerHeight);
+  for (const target of targets) {
+    groupFor(target).classList.add('approaching');
+    entrances.observe(target);
+    edge.observe(target);
+  }
   reduced.addEventListener('change', () => {
     entrances.disconnect();
-    document.querySelectorAll('.arrived').forEach(el => el.classList.remove('arrived'));
+    edge.disconnect();
+    waiting.forEach(id => clearTimeout(id));
+    waiting.clear();
+    document.querySelectorAll('.arrived,.approaching').forEach(el => el.classList.remove('arrived','approaching'));
   }, {once:true});
 }
