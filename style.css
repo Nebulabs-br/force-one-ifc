@@ -546,6 +546,10 @@ dialog #close{margin-bottom:26px;min-height:48px}
 #rotina em,#moradores em{display:block;color:var(--green);font:italic 1.1em/1.05 Georgia,serif;letter-spacing:-.055em}
 .scenes{grid-area:1/2/3;position:relative;isolation:isolate;overflow:hidden;border-radius:24px;aspect-ratio:1;background:#51483c;color:white;width:100%}
 .scenes i{position:absolute;inset:0;background:url(assets/rotina.webp) 0 0/200% 200% no-repeat}
+.scenes{touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none}
+.scenes.dragging{cursor:grabbing}
+.scenes>div{position:absolute;inset:0}
+.scenes.dragging i{transition:none}
 .scenes i{opacity:0;transform:scale(1.015)}
 .scenes i.current{opacity:1}
 .scenes i:nth-child(2){background-position:100% 0}
@@ -561,8 +565,6 @@ dialog #close{margin-bottom:26px;min-height:48px}
 .residents{display:grid;grid-template-columns:52% 42%;gap:6%;align-items:center}
 .residents>div:first-child{grid-column:2;grid-row:1;padding-block:var(--pad)}
 .conditions{font-size:14px;color:var(--muted);margin:16px 0}
-#replay-call{color:var(--green);font-size:15px;font-weight:600}
-#replay-call:hover{text-decoration:underline;text-underline-offset:4px}
 .family{grid-area:1/1;position:relative;container-type:inline-size;width:100%;aspect-ratio:1.31;align-self:end}
 .handset{position:absolute;top:27%;width:37%;aspect-ratio:1/2.04;border:1cqw solid #141816;box-shadow:0 0 0 .25cqw #8d9392,0 0 0 .5cqw #dadbd9,0 0 0 .68cqw #8e9690,0 4cqw 7cqw #10211740;border-radius:5.3cqw;overflow:hidden;background:#232923;isolation:isolate;transform:rotate(-9deg);left:0%}
 .handset:nth-child(2){left:31.5%;top:8%;z-index:1;transform:scale(1.08)}
@@ -580,10 +582,17 @@ dialog #close{margin-bottom:26px;min-height:48px}
 @media(prefers-reduced-motion:no-preference){
  .scenes i{transition:opacity .55s ease,transform .8s ease}
  .scenes i.current{transform:scale(1.005)}
- .family.play .incoming{animation:arrive .72s cubic-bezier(.22,1,.36,1) both}
- .family.play .incoming svg{animation:signal .85s ease-out .44s 2}
- @keyframes arrive{from{opacity:0;transform:translateY(-120%)}}
- @keyframes signal{50%{transform:rotate(-13deg);box-shadow:0 0 0 .8cqw #65ee9544}}
+ .family.play .incoming{animation:arrive 7s cubic-bezier(.22,1,.36,1) infinite}
+ .family.play .incoming svg{animation:signal 7s ease-in-out infinite}
+ @keyframes arrive{
+  0%,100%{opacity:0;transform:translateY(-65%)}
+  11%,90%{opacity:1;transform:none}
+  98%{opacity:0;transform:translateY(-25%)}
+ }
+ @keyframes signal{
+  10%,23%,36%,49%,62%,75%{transform:none;box-shadow:0 0 0 0 #65ee9500}
+  16%,42%,68%{transform:rotate(-13deg);box-shadow:0 0 0 .8cqw #65ee9544}
+ }
 }
 @media(max-width:1050px){
  #rotina{grid-template-columns:45% 51%;column-gap:4%}

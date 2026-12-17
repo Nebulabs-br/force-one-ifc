@@ -309,36 +309,95 @@ connection?.addEventListener('change',guestPreference);
   const choices = [...document.querySelectorAll('.scenarios button')];
   const images = document.querySelectorAll('.scenes i');
   const captions = document.querySelectorAll('.scenes p');
+  const scenes = document.querySelector('.scenes');
+  const track = scenes.firstElementChild;
+  let current = 0, drag = null, slide = null;
+  function selectScene(index) {
+    current = index;
+    choices.forEach((choice, i) => {
+      choice.setAttribute('aria-pressed', String(index === i));
+      images[i].classList.toggle('current', index === i);
+      captions[i].hidden = index !== i;
+    });
+  }
+  function clearSlide() {
+    slide?.cancel();
+    slide = null;
+    track.style.transform = '';
+    images.forEach(img => {
+      img.style.opacity = '';
+      img.style.translate = '';
+    });
+    // Reposiciona as vizinhas já invisíveis antes de restaurar a transição dos botões.
+    if (scenes.classList.contains('dragging')) {
+      void track.offsetWidth;
+      scenes.classList.remove('dragging');
+    }
+  }
   choices.forEach((button, index) => {
     button.addEventListener('click', () => {
-      choices.forEach((choice, i) => {
-        choice.setAttribute('aria-pressed', String(index === i));
-        images[i].classList.toggle('current', index === i);
-        captions[i].hidden = index !== i;
-      });
+      drag = null;
+      clearSlide();
+      selectScene(index);
     });
   });
+  const wrap = i => (i + images.length) % images.length;
+  scenes.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0 || drag) return;
+    clearSlide();
+    drag = {id:e.pointerId, x:e.clientX, y:e.clientY, dx:0, width:scenes.clientWidth};
+    scenes.setPointerCapture(e.pointerId);
+  });
+  scenes.addEventListener('pointermove', e => {
+    if (drag?.id !== e.pointerId) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.horizontal) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
+      if (Math.abs(dx) < Math.abs(dy) * 1.2) { drag = null; return; }
+      drag.horizontal = true;
+      scenes.classList.add('dragging');
+      for (const dir of [-1,1]) {
+        const adjacent = images[wrap(current + dir)];
+        adjacent.style.translate = (dir * 100) + '%';
+        adjacent.style.opacity = '1';
+      }
+    }
+    drag.dx = Math.max(-drag.width, Math.min(drag.width, dx));
+    track.style.transform = 'translateX(' + drag.dx + 'px)';
+  });
+  function finishSwipe(e) {
+    if (drag?.id !== e.pointerId) return;
+    const {dx,width,horizontal} = drag;
+    drag = null;
+    if (!horizontal) return;
+    const step = e.type === 'pointerup' && Math.abs(dx) >= Math.min(60,width*.14)
+      ? -Math.sign(dx) : 0;
+    if (step) {
+      images[current].style.opacity = '1';
+      selectScene(wrap(current + step));
+    }
+    if (reduced.matches) return clearSlide();
+    slide = track.animate([{transform:track.style.transform},
+      {transform:'translateX(' + (-step * 100) + '%)'}],
+      {duration:260,easing:'cubic-bezier(.2,.7,.25,1)',fill:'forwards'});
+    const active = slide;
+    slide.onfinish = () => { if (slide === active) clearSlide(); };
+  }
+  for (const event of ['pointerup','pointercancel','lostpointercapture']) {
+    scenes.addEventListener(event, finishSwipe);
+  }
   const family = document.querySelector('.family');
-  const replay = byId('replay-call');
   family.querySelectorAll('.handset').forEach(device => {
     device.append(family.querySelector('template').content.cloneNode(true));
   });
-  function ringTogether() {
-    family.classList.remove('play');
-    void family.offsetWidth;
-    family.classList.add('play');
+  let inView = false;
+  function syncFamily() {
+    family.classList.toggle('play', inView && !document.hidden && !reduced.matches);
   }
-  function motionPreference() {
-    replay.hidden = reduced.matches;
-    if (reduced.matches) family.classList.remove('play');
-  }
-  motionPreference();
-  reduced.addEventListener('change', motionPreference);
-  replay.addEventListener('click', ringTogether);
-  const arrival = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    if (!reduced.matches) ringTogether();
-    arrival.disconnect();
-  }, {threshold:.42});
-  arrival.observe(family);
+  reduced.addEventListener('change', syncFamily);
+  document.addEventListener('visibilitychange', syncFamily);
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    syncFamily();
+  }).observe(family);
 }
